@@ -28,12 +28,20 @@ public class GameManager : MonoBehaviour
         if (_isVictory)
         {
             SceneManager.LoadScene("VictoryScene");
+            // StartCoroutine(loadAsyncScene("VictoryScene"));
         }
         else
         {
             SceneManager.LoadScene("DefeatScene");
         }
     }
+
+    // IEnumerator loadAsyncScene(string scene){
+    //     AsyncOperation load = SceneManager.LoadScene(scene);
+    //     while (!load.isDone){
+    //         yield return null;
+    //     }
+    // }
 
     #endregion
 

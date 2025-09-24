@@ -42,6 +42,8 @@ public class CharacterLife : MonoBehaviour, ILife
     {
         if (tag.Equals("Player"))
             EventsManager.Instance.ActionGameOver(false);
+        if (tag.Equals("Enemy"))
+            EventsManager.Instance.ActionGameOver(true);
     }
     #endregion
     }

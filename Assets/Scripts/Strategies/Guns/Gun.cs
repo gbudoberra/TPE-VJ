@@ -14,6 +14,9 @@ public float Damage => _damage;
     public float AttackCooldown => _attackCooldown;
     [SerializeField] float _attackCooldown;
 
+    public float BulletLifeTime => _bulletLifeTime;
+    [SerializeField] float _bulletLifeTime;
+
     public virtual void Attack() => Debug.Log("Attack");
 
     public void Reload()

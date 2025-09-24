@@ -12,6 +12,7 @@ public class MenuManager : MonoBehaviour
 
     public void PlayGame()
     {
+        Debug.Log("PLAYING GAME");
         SceneManager.LoadScene("GameScene");
     }
 }

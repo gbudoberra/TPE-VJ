@@ -6,6 +6,7 @@ public interface IGun
     float Damage { get; }
     int MagSize { get; }
     float AttackCooldown { get; }
+    float BulletLifeTime { get; }
 
     void Attack();
     void Reload();

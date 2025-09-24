@@ -39,7 +39,10 @@ public class BasicBullet : MonoBehaviour, IBullet
     #region BULLET_METHODS
     public void Die() => Destroy(gameObject);
     
-    public void SetGunOwner(Gun owner) => _owner = owner;
+    public void SetGunOwner(Gun owner) {
+        _owner = owner;
+        _lifeTime = owner.BulletLifeTime;
+    }
     #endregion
 
 }
