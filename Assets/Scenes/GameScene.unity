@@ -8458,6 +8458,10 @@ PrefabInstance:
       propertyPath: _bulletLifeTime
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 1971559505034504824, guid: 58ada37e3d372461a8556c7d4be601ec, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2638745413239656800, guid: 58ada37e3d372461a8556c7d4be601ec, type: 3}
       propertyPath: _bulletLifeTime
       value: 3
