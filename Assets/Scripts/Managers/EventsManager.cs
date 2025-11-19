@@ -24,9 +24,27 @@ public class EventsManager : MonoBehaviour
     }
     #endregion
 
+    #region SCORE
+    public event Action<int> OnScoreUpdate;
+    public void ActionScoreUpdate(int _score)
+    {
+        if(OnScoreUpdate != null) OnScoreUpdate(_score);
+    }
+
+    public event Action<int> OnPlayerLifeUpdate;
+    public void ActionPlayerLifeUpdate(int _life)
+    {
+        if(OnPlayerLifeUpdate != null) OnPlayerLifeUpdate(_life);
+    }
+    #endregion
+
     public event Action<int, int> OnUpdateBulletCount;
     public void UpdateBulletCount(int count, int magSize)
     {
-        _bulletText.text = count.ToString() + "/" + magSize.ToString();
+        if (magSize == 0)
+        {
+            _bulletText.text = "∞/∞";
+        }
+        else _bulletText.text = count.ToString() + "/" + magSize.ToString();
     }
 }

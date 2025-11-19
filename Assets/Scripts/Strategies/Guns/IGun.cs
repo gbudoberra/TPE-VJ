@@ -2,8 +2,8 @@ using UnityEngine;
 
 public interface IGun
 {
-    GameObject BulletPrefab { get; }
-    float Damage { get; }
+    BasicBullet BulletPrefab { get; }
+    int Damage { get; }
     int MagSize { get; }
     float AttackCooldown { get; }
     float BulletLifeTime { get; }

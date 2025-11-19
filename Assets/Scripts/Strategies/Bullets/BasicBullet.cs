@@ -16,10 +16,12 @@ public class BasicBullet : MonoBehaviour, IBullet
 
     public void OnCollisionEnter(Collision collision)
     {
+        if (collision.gameObject.CompareTag("Player"))
+            return;
         ILife life = collision.gameObject.GetComponent<ILife>();
         // life?.TakeDamage(Owner.Damage);
-        Debug.Log("Bullet Collision");
-        Debug.Log(life?.Life);
+        // Debug.Log("Bullet Collision");
+        // Debug.Log(life?.Life);
         EventQueueManager.Instance.AddEventToList(new CmdApplyDamage(life, Owner.Damage));
 
         Die();

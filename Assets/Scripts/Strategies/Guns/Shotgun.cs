@@ -12,8 +12,8 @@ public class Shotgun : Gun
         {
             for (int i = 0; i < _bulletPerShell; i++)
             {
-                GameObject bullet = Instantiate(BulletPrefab,
-                    transform.position + Random.insideUnitSphere * 1.5f,
+                BasicBullet bullet = Instantiate(BulletPrefab,
+                    transform.position + Random.insideUnitSphere * 1f,
                     transform.rotation,
                     _bulletContainer);
                 bullet.name = "ShotGunBullet";
@@ -22,6 +22,9 @@ public class Shotgun : Gun
             _bulletCount--;
             EventsManager.Instance.UpdateBulletCount(_bulletCount, MagSize);
             SoundFxManager.Instance.PlayShotSound(GunType.Shotgun);
+            MuzzleFlash.Clear();
+            MuzzleFlash.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            MuzzleFlash.Play();
         }
     }
 }

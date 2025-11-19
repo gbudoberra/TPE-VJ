@@ -1,0 +1,11 @@
+- Granadas (Physics + Light)
+- SkyBox
+- Texturas/luces (RayGun -> light en el rayo)
+- Terrain Trees park
+- Random zombie spawn
+- flyweight pattern zombies
+- cofres/upgrades (Gun tiers -> damage/magSize -> flyweight pattern)
+- waves? -> progress bar + (day/night cycle)
+- medikit o curar waves
+- animation Gun
+- new enemy type (faster, stronger)

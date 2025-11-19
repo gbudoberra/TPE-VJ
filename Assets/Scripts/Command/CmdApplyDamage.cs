@@ -3,8 +3,8 @@ using UnityEngine;
 public class CmdApplyDamage : ICommand
 {
     private ILife _life;
-    private float _damage;
-    public CmdApplyDamage(ILife life, float damage)
+    private int _damage;
+    public CmdApplyDamage(ILife life, int damage)
     {
         _life = life;
         _damage = damage;

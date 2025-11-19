@@ -4,30 +4,42 @@ public class CharacterLife : MonoBehaviour, ILife
 {
 
     #region ILIFE
-    public float Life => _life;
-    [SerializeField] private float _life;
+    public int Life => _life;
+    [SerializeField] private int _life;
 
-    public float MaxLife => _maxLife;
-    [SerializeField] private float _maxLife;
+    public int MaxLife => _maxLife;
+    [SerializeField] private int _maxLife;
+
+    private bool _isAlive = true;
+
+    private Animator _animator;
 
     public void Die()
     {
+        _isAlive = false;
         Debug.Log("Die");
-        Destroy(gameObject);
+        _animator.SetTrigger("Death");
+         if (tag.Equals("Player"))
+            EventsManager.Instance.ActionGameOver(false);
+        else {
+            EventsManager.Instance.ActionScoreUpdate(100);
+            Destroy(gameObject, 2f);
+        }
     }
 
-    public void RecoverLife(float ammount)
+    public void RecoverLife(int ammount)
     {
         _life += ammount;
         if (_life > _maxLife)
             _life = _maxLife;
     }
 
-    public void TakeDamage(float damage)
+    public void TakeDamage(int damage)
     {
-        Debug.Log("Take Damage");
+        // Debug.Log("Take Damage: " + _life);
         _life -= damage;
-        if (_life <= 0)
+        EventsManager.Instance.ActionPlayerLifeUpdate(_life);
+        if (_life <= 0 && _isAlive)
             Die();
     }
     #endregion
@@ -36,14 +48,15 @@ public class CharacterLife : MonoBehaviour, ILife
     private void Start()
     {
         _life = _maxLife;
+        EventsManager.Instance.ActionPlayerLifeUpdate(_life);
+        _animator = GetComponent<Animator>();
     }
 
-    private void OnDestroy()
-    {
-        if (tag.Equals("Player"))
-            EventsManager.Instance.ActionGameOver(false);
-        if (tag.Equals("Enemy"))
-            EventsManager.Instance.ActionGameOver(true);
-    }
+    // private void OnDestroy()
+    // {
+       
+    //     // if (tag.Equals("Enemy"))
+    //     //     EventsManager.Instance.ActionGameOver(true);
+    // }
     #endregion
     }

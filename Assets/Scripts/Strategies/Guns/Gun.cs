@@ -3,10 +3,12 @@ using UnityEngine;
 public class Gun : MonoBehaviour, IGun
 {
     #region IGUN
-    public GameObject BulletPrefab => _bulletPrefab;
-    [SerializeField] GameObject _bulletPrefab;
-public float Damage => _damage;
-    [SerializeField] float _damage;
+    public BasicBullet BulletPrefab => _bulletPrefab;
+    [SerializeField] BasicBullet _bulletPrefab;
+    [SerializeField] ParticleSystem _muzzleFlash;
+    public ParticleSystem MuzzleFlash => _muzzleFlash;
+    public int Damage => _damage;
+    [SerializeField] int _damage;
 
     public int MagSize => _magSize;
     [SerializeField] int _magSize;
@@ -32,9 +34,13 @@ public float Damage => _damage;
     protected Transform _bulletContainer;
     #endregion
 
+    protected FactorySpawner<BasicBullet> _bulletFactory = new FactorySpawner<BasicBullet>();
+
     #region UNITY_EVENTS
     private void Start()
     {
+        MuzzleFlash.Clear();
+        MuzzleFlash.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         Reload();
         _bulletContainer = GameObject.FindGameObjectWithTag("BulletContainer").transform;
     }

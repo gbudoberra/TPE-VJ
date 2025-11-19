@@ -6,7 +6,7 @@ public class MediKit : MonoBehaviour
 {
     [SerializeField] private GameObject _explosionEffectPrefab;
     [SerializeField] private Collider _collider;
-    [SerializeField] private float _lifeAmmount;
+    [SerializeField] private int _lifeAmmount;
     [SerializeField] private float _reactivationTime;
     [SerializeField] private MeshRenderer[] _renderer; //TODO: asignarlo a mano
 

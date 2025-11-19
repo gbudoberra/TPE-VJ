@@ -1,0 +1,13 @@
+TODOs - 2 Entrega
+- fix async loading de escenas ✅
+- zombie persigue al player ✅
+- fisicas  ✅
+- raygun!!! ✅ 
+    - (falta color/efecto --> ver assetStore)❌
+- fix posicion armas  ✅
+- mejorar UI ✅
+- spawnear muchos zombies ✅
+- scoreboard GameOver scene ✅ 
+- particulas muzzle+raygun ✅
+- unlock weapons -> de la mano con el scoreboard ✅
+- agregar powerups? ❌

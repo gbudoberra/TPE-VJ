@@ -2,10 +2,10 @@ using UnityEngine;
 
 public interface ILife
 {
-    float Life { get; }
-    float MaxLife { get; }
+    int Life { get; }
+    int MaxLife { get; }
 
-    void TakeDamage(float damage);
-    void RecoverLife(float ammount);
+    void TakeDamage(int damage);
+    void RecoverLife(int ammount);
     void Die();
 }
