@@ -28,7 +28,7 @@ public class RankingManager : MonoBehaviour
         _topPlayers.Add(new RankingModel
         {
             Id = 11,
-            Name = "JUGADOR",
+            Name = PlayerPrefs.GetString("playerName"),
             Score = PlayerPrefs.GetInt("final_score")
         });
         _topPlayers.Sort((a, b) => b.Score.CompareTo(a.Score));

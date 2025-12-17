@@ -7,5 +7,6 @@ public interface ILife
 
     void TakeDamage(int damage);
     void RecoverLife(int ammount);
+    void IncreaseLife(int ammount);
     void Die();
 }

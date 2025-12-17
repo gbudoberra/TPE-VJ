@@ -62,7 +62,7 @@ public class RayGun : Gun
             _sparkles.transform.position = end;
             _sparkles.transform.rotation = Quaternion.LookRotation(hitInfo.normal);
             _sparkles.Play();
-            Debug.Log("SPARKLES");
+            // Debug.Log("SPARKLES");
         }
         else
         {

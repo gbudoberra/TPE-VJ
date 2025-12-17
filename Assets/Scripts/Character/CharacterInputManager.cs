@@ -27,6 +27,7 @@ public class CharacterInputManager : MonoBehaviour
 
     #region GUN_PROPERTIES
     private Gun _currentGun;
+    [SerializeField] private ThrowGranade _throwGranade;
     #endregion
 
     #region CHARACTER_PROPERTIES
@@ -55,6 +56,7 @@ public class CharacterInputManager : MonoBehaviour
     [SerializeField] private KeyCode _keyShotgun = KeyCode.Alpha2;
     [SerializeField] private KeyCode _keyRifle = KeyCode.Alpha3;
     [SerializeField] private KeyCode _keyRayGun = KeyCode.Alpha4;
+    [SerializeField] private KeyCode _keyGranade = KeyCode.Q;
     #endregion
 
     #region UNITY_EVENTS
@@ -69,12 +71,8 @@ public class CharacterInputManager : MonoBehaviour
         _movement = _characterPhysicsWalk;
 
         SwitchGuns(GunType.Pistol);
-
-        // _cmdMoveForward = new CmdMovement(_movement, Vector3.forward);
-        // _cmdMoveBack = new CmdMovement(_movement, -Vector3.forward);
-        // _cmdMoveRight = new CmdMovement(_movement, Vector3.right);
-        // _cmdMoveLeft = new CmdMovement(_movement, -Vector3.right);
-
+        _throwGranade = GetComponent<ThrowGranade>();
+        
         _cmdAttack = new CmdAttack(_currentGun);
         _cmdReload = new CmdReload(_currentGun);
 
@@ -131,13 +129,11 @@ public class CharacterInputManager : MonoBehaviour
         if (Input.GetKeyDown(_keyRifle)) SwitchGuns(GunType.Rifle);
         if (Input.GetKeyDown(_keyShotgun)) SwitchGuns(GunType.Shotgun);
         if (Input.GetKeyDown(_keyRayGun)) SwitchGuns(GunType.RayGun);
-
-        // TODO: DEBUG DEATH
-        // if (Input.GetKeyDown(KeyCode.K))
-        // {
-        //     GetComponent<CharacterLife>().TakeDamage(9999);
-        // }
-
+        
+        if (Input.GetKeyDown(_keyGranade) 
+            && InventoryManager.Instance.isGrenadeAvailable()) 
+                _throwGranade.Throw();
+                
         // rotate player with mouse movement
         transform.Rotate(new Vector3(0, Input.GetAxis("Mouse X"), 0) * 3f);
 

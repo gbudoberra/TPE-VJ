@@ -16,7 +16,6 @@ public class EnemyMovementManager : MonoBehaviour
         }
         else
         {
-            // TODO: random patrol when no target in range
             lookAtTarget = Quaternion.LookRotation(direction);
         }
 

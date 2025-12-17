@@ -21,10 +21,12 @@ public class SoundFxManager : MonoBehaviour
     #region GUNS
     [Header("GUNS")]
     [SerializeField] private List<AudioClip> gunSounds;
+    [SerializeField] private AudioClip _grenadeSound;
     [SerializeField] private AudioClip _reloadSound;
     
     public void PlayShotSound(GunType type) => _audioSource.PlayOneShot(gunSounds[(int)type]);
     public void PlayRayGunSound() => _audioSource.PlayOneShot(gunSounds[3]);
+    public void PlayGrenadeSound() => _audioSource.PlayOneShot(_grenadeSound);
     public void StopRayGunSound() => _audioSource.Stop();
     public void PlayReloadSound() => _audioSource.PlayOneShot(_reloadSound);
     #endregion

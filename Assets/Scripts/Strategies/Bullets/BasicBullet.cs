@@ -22,7 +22,9 @@ public class BasicBullet : MonoBehaviour, IBullet
         // life?.TakeDamage(Owner.Damage);
         // Debug.Log("Bullet Collision");
         // Debug.Log(life?.Life);
-        EventQueueManager.Instance.AddEventToList(new CmdApplyDamage(life, Owner.Damage));
+        EventQueueManager.Instance.AddEventToList(
+                new CmdApplyDamage(life, 
+                    Mathf.FloorToInt(Owner.Damage * Owner.DamageMultiplier)));
 
         Die();
     }

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Security.Cryptography;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -7,10 +8,15 @@ using UnityEngine.UI;
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI _scoreText;
-    [SerializeField] private int _characterLife;
+    [SerializeField] private int _characterLife = 100;
+    [SerializeField] private int _maxCharacterLife = 100;
     [SerializeField] private Slider _characterLifeSlider;
+    [SerializeField] private Slider _progressSlider;
     [SerializeField] private ZombieMovementManager _zombiePrefab;
     [SerializeField] private Transform _zombieSpawn;
+    [SerializeField] private TextMeshProUGUI _infoMessage;
+    [SerializeField] private int _zombiesLeft;
+    [SerializeField] private int _zombiesFromWave;
     private FactorySpawner<ZombieMovementManager> _zombieSpawner = new FactorySpawner<ZombieMovementManager>();
 
     #region SINGLETON
@@ -70,20 +76,77 @@ public class GameManager : MonoBehaviour
     {
         _score += score;
         _scoreText.text = _score.ToString();
-        if(_score%100 == 0)
-        {
-            Debug.Log("SPAWNING ZOMBIE");
-            _zombieSpawner.Fabricate(_zombiePrefab, _zombieSpawn,  _zombieSpawn);
-        }
-        // Debug.Log("SCORE: " + _score);
     }
 
     private void CharacterLifeUpdateSubscription() => EventsManager.Instance.OnPlayerLifeUpdate += OnPlayerLifeListener;
     private void OnPlayerLifeListener(int life)
     {
-        // Debug.Log("LIFE UPDATED: " + life);
+        Debug.Log("LIFE UPDATED: " + life);
         _characterLife = life;
-        _characterLifeSlider.value = _characterLife/100f;
+        _characterLifeSlider.value = _characterLife/((float)_maxCharacterLife);
+        Debug.Log("LIFE SLIDER VALUE: " + _characterLifeSlider.value);
+    }
+
+    private void MagSizeUpdateSubscription() => EventsManager.Instance.OnUpdateMagSize += OnMagSizeUpdateListener;
+    private void OnMagSizeUpdateListener(int magSize)
+    {
+        _infoMessage.text = "Mag Size Upgraded!";
+        _infoMessage.enabled = true;
+        StartCoroutine(ClearInfoMessage());
+    }
+    private void DamageUpdateSubscription() => EventsManager.Instance.OnUpdateBulletDamage += OnDamageUpdateListener;
+    private void OnDamageUpdateListener(float damage)
+    {
+        _infoMessage.text = "Damage Upgraded!";
+        _infoMessage.enabled = true;
+        StartCoroutine(ClearInfoMessage());
+    }
+    private void LifeSizeUpdateSubscription() => EventsManager.Instance.OnPlayerLifeSizeUpdate += OnLifeSizeUpdateListener;
+    private void OnLifeSizeUpdateListener(int lifeSize)
+    {
+        _infoMessage.text = "Life Size Upgraded!";
+        _infoMessage.enabled = true;
+        _maxCharacterLife += lifeSize;
+        StartCoroutine(ClearInfoMessage());
+    }
+
+    private void OnLifeHealedSubscription() => EventsManager.Instance.OnHealed += OnLifeHealedListener;
+    private void OnLifeHealedListener(int life)
+    {
+        _infoMessage.text = "Healed " + life + " HP!";
+        _infoMessage.enabled = true;
+        StartCoroutine(ClearInfoMessage());
+    }
+
+    private void ZombieWaveStartedSubscription() => EventsManager.Instance.OnZombieWaveStarted += OnZombieWaveStartedListener;
+    private void OnZombieWaveStartedListener(int waveNumber, int zombiesLeft)
+    {
+        Debug.Log("Zombies left: " + _zombiesLeft);
+        Debug.Log("Progress slider value: " + _progressSlider.value);
+        _progressSlider.value = 1f;
+        _zombiesLeft = zombiesLeft;
+        _zombiesFromWave = zombiesLeft;
+        _infoMessage.text = "Starting wave " + waveNumber ;
+        _infoMessage.enabled = true;
+        StartCoroutine(ClearInfoMessage());
+    }
+
+    private void ZombieKilledSubscription() => EventsManager.Instance.OnEnemyKilled += OnZombieKilledListener;
+    private void OnZombieKilledListener()
+    {
+        _zombiesLeft--;
+        _progressSlider.value = _zombiesLeft / (float)_zombiesFromWave;
+        Debug.Log("Zombies left: " + _zombiesLeft);
+        Debug.Log("Progress slider value: " + _progressSlider.value);
+    }
+
+
+    // coroutine to clear info message after 2 seconds
+    private IEnumerator ClearInfoMessage()
+    {
+        yield return new WaitForSeconds(2);
+        _infoMessage.text = string.Empty;
+        _infoMessage.enabled = false;
     }
     #endregion
 
@@ -94,6 +157,12 @@ public class GameManager : MonoBehaviour
         GameOverSubscription();
         ScoreUpdateSubscription();
         CharacterLifeUpdateSubscription();
+        MagSizeUpdateSubscription();
+        DamageUpdateSubscription();
+        LifeSizeUpdateSubscription();
+        OnLifeHealedSubscription();
+        ZombieWaveStartedSubscription();
+        ZombieKilledSubscription();
     }
 
 }

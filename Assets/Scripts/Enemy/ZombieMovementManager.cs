@@ -65,10 +65,8 @@ public class ZombieMovementManager : MonoBehaviour
 
         if (distance <= _detectionRange && !_isCollidingWithPlayer)
         {
-            // Debug.Log("ZOMBIEChasing Player");
             if (_zombieStatus != ZombieStatus.Running)
             {
-                // Debug.Log("ZOMBIESet Running");
                 _zombieStatus = ZombieStatus.Running;
                 _movement = _characterRun;
                 _animator.SetTrigger(RUNNING_ANIMATION);
@@ -81,7 +79,6 @@ public class ZombieMovementManager : MonoBehaviour
         }
         else
         {
-            // Debug.Log("ZOMBIEWandering");
             HandleWandering();
         }
     }
@@ -97,7 +94,6 @@ public class ZombieMovementManager : MonoBehaviour
         if (_zombieStatus != ZombieStatus.Running)
         {
             _zombieStatus = ZombieStatus.Running;
-            // Debug.Log("Set Running");
             _animator.SetTrigger(RUNNING_ANIMATION);
         }
     }
@@ -108,7 +104,6 @@ public class ZombieMovementManager : MonoBehaviour
 
         if (_rotateTimer <= 0f)
         {
-            // Debug.Log("ZOMBIENew Rotation");
             float randomRotation = Random.Range(-180f, 180f);
             transform.Rotate(0f, randomRotation, 0f);
             _rotateTimer = Random.Range(1f, 2f);
@@ -118,7 +113,6 @@ public class ZombieMovementManager : MonoBehaviour
         if (_zombieStatus != ZombieStatus.Walking)
         {
             _zombieStatus = ZombieStatus.Walking;
-            // Debug.Log("ZOMBIE ---Set Walking");
             _animator.SetTrigger(WALKING_ANIMATION);
         }
     }
@@ -134,10 +128,8 @@ public class ZombieMovementManager : MonoBehaviour
                 if(damageable.Life <=0) yield return null;
                 damageable.TakeDamage(_zombieDamage);
             }
-            // Debug.Log("ZOMBIE ---Attacking Player");
             if(_zombieStatus != ZombieStatus.Attacking)
             {
-                // Debug.Log("ZOMBIE ---Set Attacking");
                 _zombieStatus = ZombieStatus.Attacking;
                 _animator.SetTrigger(ATTACKING_ANIMATION);
             }

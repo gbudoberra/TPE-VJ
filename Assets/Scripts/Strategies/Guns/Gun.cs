@@ -19,6 +19,9 @@ public class Gun : MonoBehaviour, IGun
     public float BulletLifeTime => _bulletLifeTime;
     [SerializeField] float _bulletLifeTime;
 
+    [SerializeField] float _damageMultiplier = 1f;
+    public float DamageMultiplier => _damageMultiplier;
+
     public virtual void Attack() => Debug.Log("Attack");
 
     public void Reload()
@@ -42,7 +45,23 @@ public class Gun : MonoBehaviour, IGun
         MuzzleFlash.Clear();
         MuzzleFlash.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
         Reload();
+        MagSizeUpdateSubscription();
+        DamageUpdateSubscription();
+        Debug.Log("Finding Bullet Container");
         _bulletContainer = GameObject.FindGameObjectWithTag("BulletContainer").transform;
     }
+
+    private void MagSizeUpdateSubscription() => EventsManager.Instance.OnUpdateMagSize += OnMagSizeUpdateListener;
+    private void OnMagSizeUpdateListener(int magSize)
+    {
+        _magSize += magSize;
+        Debug.Log("Mag size updated: " + _magSize);
+        // Reload();
+    }
+
+    private void DamageUpdateSubscription() => EventsManager.Instance.OnUpdateBulletDamage += (float damageIncrease) =>
+    {
+        _damageMultiplier += damageIncrease;
+    };
     #endregion
 }

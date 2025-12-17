@@ -23,6 +23,7 @@ public class CharacterLife : MonoBehaviour, ILife
             EventsManager.Instance.ActionGameOver(false);
         else {
             EventsManager.Instance.ActionScoreUpdate(100);
+            EventsManager.Instance.ActionEnemyKilled();
             Destroy(gameObject, 2f);
         }
     }
@@ -32,12 +33,24 @@ public class CharacterLife : MonoBehaviour, ILife
         _life += ammount;
         if (_life > _maxLife)
             _life = _maxLife;
+        if (tag.Equals("Player"))
+        EventsManager.Instance.ActionPlayerLifeUpdate(_life);
+        EventsManager.Instance.ActionHealed(_life);
+    }
+
+    public void IncreaseLife(int ammount)
+    {
+        _maxLife += ammount;
+        _life += ammount;
+        if (tag.Equals("Player"))
+        EventsManager.Instance.ActionPlayerLifeUpdate(_life);
     }
 
     public void TakeDamage(int damage)
     {
         // Debug.Log("Take Damage: " + _life);
         _life -= damage;
+        if (tag.Equals("Player"))
         EventsManager.Instance.ActionPlayerLifeUpdate(_life);
         if (_life <= 0 && _isAlive)
             Die();
@@ -48,15 +61,11 @@ public class CharacterLife : MonoBehaviour, ILife
     private void Start()
     {
         _life = _maxLife;
-        EventsManager.Instance.ActionPlayerLifeUpdate(_life);
+        // EventsManager.Instance.ActionPlayerLifeUpdate(_life);
         _animator = GetComponent<Animator>();
+        OnPlayerLifeSizeUpdateSubscription();
     }
 
-    // private void OnDestroy()
-    // {
-       
-    //     // if (tag.Equals("Enemy"))
-    //     //     EventsManager.Instance.ActionGameOver(true);
-    // }
+    private void OnPlayerLifeSizeUpdateSubscription() => EventsManager.Instance.OnPlayerLifeSizeUpdate += IncreaseLife;
     #endregion
     }

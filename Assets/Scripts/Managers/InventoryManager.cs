@@ -19,6 +19,8 @@ public class InventoryManager : MonoBehaviour
     private void Start()
     {
         ScoreUpdateSubscription();
+        RayGunEnabledSubscription();
+        OnGrenadeThrownSubscription();
     }
 
     private void Awake()
@@ -32,7 +34,7 @@ public class InventoryManager : MonoBehaviour
         // TODO: ONY FOR DEBUG
         // _lockedGuns[1].enabled = false;
         // _lockedGuns[2].enabled = false;
-        _lockedGuns[3].enabled = false;
+        // _lockedGuns[3].enabled = false;
         EquipGun(GunType.Pistol);
     }
     #endregion
@@ -46,6 +48,7 @@ public class InventoryManager : MonoBehaviour
     [SerializeField] private List<Gun> _guns;
     [SerializeField] private List<Image> _gunsIcons;
     [SerializeField] private List<Image> _lockedGuns;
+    [SerializeField] private Image _grenadeIcon;
     public Gun EquipGun(GunType gunType)
     {
         if (_lockedGuns[(int)gunType].enabled) return null;
@@ -55,6 +58,11 @@ public class InventoryManager : MonoBehaviour
         gunToEquip.gameObject.SetActive(true);
         gunIcon.enabled = true;
         return gunToEquip;
+    }
+
+    public bool isGrenadeAvailable()
+    {
+        return _grenadeIcon.enabled;
     }
 
     private void SetOffGuns()
@@ -71,14 +79,30 @@ public class InventoryManager : MonoBehaviour
     }
     #endregion
 
+    private void RayGunEnabledSubscription() => EventsManager.Instance.OnRayGunEnabled += OnRayGunEnabledListener;
+    private void OnRayGunEnabledListener()
+    {
+        _lockedGuns[3].enabled = false;
+    }
+
+    private void OnGrenadeThrownSubscription() => EventsManager.Instance.OnGrenadeThrown += OnGrenadeThrownListener;
+    private void OnGrenadeThrownListener()
+    {
+        _grenadeIcon.enabled = false;
+        // start coroutine to enable grenade icon after 5 seconds
+        StartCoroutine(EnableGrenadeIconAfterDelay(5f));
+    }
+    private System.Collections.IEnumerator EnableGrenadeIconAfterDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        _grenadeIcon.enabled = true;
+    }
+
     private void ScoreUpdateSubscription() => EventsManager.Instance.OnScoreUpdate += OnScoreUpdateListener;
     private void OnScoreUpdateListener(int score)
     {
         _score += score;
-        if (_score>=300) {
-            _lockedGuns[3].enabled = false;
-        }
-        else if (_score >= 200)
+        if (_score >= 200)
         {
             _lockedGuns[2].enabled = false;
         }
